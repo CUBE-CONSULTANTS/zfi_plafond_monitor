@@ -1,0 +1,172 @@
+{
+  "_version": "1.80.0",
+  "sap.app": {
+    "id": "zuifimp001.zfiplafondmonitor",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.23.0",
+      "toolsId": "fd74e036-ac54-44c5-9191-19cdcf016bea"
+    },
+    "dataSources": {
+      "annotation": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation.xml",
+        "settings": {
+          "localUri": "annotations/annotation.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zui_fimp001_o4/srvd/sap/zui_fimp001_o4/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "annotation"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.142.12",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zuifimp001.zfiplafondmonitor.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "ZC_FIMP001List",
+          "target": "ZC_FIMP001List"
+        },
+        {
+          "pattern": "ZC_FIMP001({key}):?query:",
+          "name": "ZC_FIMP001ObjectPage",
+          "target": "ZC_FIMP001ObjectPage"
+        }
+      ],
+      "targets": {
+        "ZC_FIMP001List": {
+          "type": "Component",
+          "id": "ZC_FIMP001List",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/ZC_FIMP001",
+              "variantManagement": "Page",
+              "navigation": {
+                "ZC_FIMP001": {
+                  "detail": {
+                    "route": "ZC_FIMP001ObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "enableMassEdit": {
+                      "ignoredFields": "ID,Companycode,Fiscalyear,DiNum,Supplier,PartitaIva,RagioneSociale,Paese,Via,Cap,Localita,Regione,DiProt,PlafondInit,PlafondUsed,PlafondRes,PlType,Email,Notes,LocalCreatedBy,LocalCreatedAt,LocalLastChangedBy,LocalLastChangedAt,LastChangedAt,ValidFrom"
+                    },
+                    "enableExport": true,
+                    "quickVariantSelection": {
+                      "showCounts": true
+                    }
+                  },
+                  "actions": {
+                    "DataFieldForAction::com.sap.gateway.srvd.zui_fimp001_o4.v0001.GoToNext::com.sap.gateway.srvd.zui_fimp001_o4.v0001.ZC_FIMP001Type": {
+                      "enableOnSelect": "single"
+                    }
+                  }
+                }
+              },
+              "initialLoad": "Enabled"
+            }
+          }
+        },
+        "ZC_FIMP001ObjectPage": {
+          "type": "Component",
+          "id": "ZC_FIMP001ObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/ZC_FIMP001"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  },
+  "sap.fe": {
+    "app": {
+      "enableLazyLoading": true
+    },
+    "macros": {
+      "table": {}
+    }
+  }
+}
